@@ -24,6 +24,8 @@ Connector extras are optional and opt-in: `uv sync --extra s3 --extra parquet`.
 
 mypy runs in **strict** mode — new code must be fully typed (this is enforced, not advisory). ruff lint selects `E,F,I,UP,B`.
 
+CI (`.github/workflows/ci.yml`) runs these same checks — `ruff check`, `ruff format --check`, `mypy`, `pytest` — on every push/PR across Python 3.11/3.12/3.13. Run them locally before pushing; a code change that isn't `ruff format`-clean will fail CI.
+
 ## Architecture
 
 Three layers compose into a pipeline. The dependency direction is strict: `pipelines` depends on `connectors` + `dataframes`; those two never import `pipelines`.
